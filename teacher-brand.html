@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>교사, 나를 알리다 · 개인 브랜딩 모임 첫 브리핑</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="교사, 나를 알리다 · 개인 브랜딩 모임 첫 브리핑">
+<meta property="og:description" content="유튜브에서 인스타그램·블로그·작업물까지 — 모임의 취지와 방향, 겸직허가·지킬 것, 앞으로 함께 갈 길(13장 슬라이드)">
+<meta property="og:url" content="https://maker-ssam.github.io/slides-4eb9a2a2c2/teacher-brand.html">
+<meta property="og:image" content="https://maker-ssam.github.io/slides-4eb9a2a2c2/og/teacher-brand.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   core.css — 강의 덱 공통 스타일 (규칙은 DESIGN.md 참고)
+   무대 1920×1080 · 면 색이 구획 · 액션 블루 하나 · UI 그림자 없음
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  /* 면 */
+  --c-white:#ffffff; --c-parchment:#f5f5f7; --c-black:#000000; --c-dark:#1d1d1f; --c-graphite:#272729;
+  /* 글자 */
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b; --on-dark:#f5f5f7; --on-dark-2:#a1a1a6; --on-dark-3:#6e6e73;
+  --hair:#e0e0e0; --hair-dark:#3a3a3c;
+  /* 행동(강조) — 파랑은 이것 하나 */
+  --action:#0066cc; --action-dark:#2997ff;
+  /* 의미 색 — 어두운 면 기본값(밝은 면에서 아래 규칙이 덮어씀) */
+  --fil:#64D2FF;      /* 필라멘트(플라스틱) */
+  --heat:#FF6A3D;     /* 열 */
+  --ok:#30D158;       /* 성공·장점 */
+  --warn:#FFD60A;     /* 주의 */
+  --metal:#D6B25E;    /* 금속(노즐) */
+  --fil-hi:#64D2FF; --fil-lo:#0077B6; --heat-hi:#FF6A3D; --heat-lo:#C4391B;
+  /* 글꼴 */
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  /* 움직임 */
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-inout:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ── 무대 ── */
+#viewport{position:fixed;inset:0;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;contain:layout paint}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;isolation:isolate;font-size:32px;line-height:1.4}
+.slide.is-on{display:block;animation:slide-in .4s var(--ease-out)}
+@keyframes slide-in{from{opacity:0}to{opacity:1}}
+
+/* ── 면(타일): 어두운 면은 그림이 빛나는 무대, 밝은 면은 정의·타이포 ── */
+.slide[data-tile="black"]{background:var(--c-black);color:var(--on-dark)}
+.slide[data-tile="dark"]{background:var(--c-dark);color:var(--on-dark)}
+.slide[data-tile="graphite"]{background:var(--c-graphite);color:var(--on-dark)}
+.slide[data-tile="light"]{background:var(--c-white);color:var(--ink)}
+.slide[data-tile="parchment"]{background:var(--c-parchment);color:var(--ink)}
+.slide[data-tile="light"],.slide[data-tile="parchment"]{--fil:var(--fil-lo);--heat:var(--heat-lo);--ok:#1E8B3E;--warn:#9A7400}
+
+/* ── 글자 (교실 뒷자리 기준: 본문 최소 28px) ── */
+.eyebrow{font-size:30px;font-weight:600;letter-spacing:.02em;color:var(--on-dark-2)}
+.h1{font-size:128px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.h2{font-size:76px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.h3{font-size:44px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:44px;font-weight:500;line-height:1.35;color:var(--on-dark-2)}
+.body{font-size:32px;line-height:1.45}
+.small{font-size:28px;line-height:1.4}
+.slide[data-tile="light"] .eyebrow,.slide[data-tile="parchment"] .eyebrow,
+.slide[data-tile="light"] .lead,.slide[data-tile="parchment"] .lead{color:var(--ink-2)}
+.hl{color:var(--fil)} .hl-heat{color:var(--heat)} .hl-action{color:var(--action-dark)}
+.slide[data-tile="light"] .hl-action,.slide[data-tile="parchment"] .hl-action{color:var(--action)}
+
+/* ── 배치 도구 ── */
+.abs{position:absolute}
+a{color:inherit;text-decoration:none}   /* 장면 안 링크: 클릭해도 다음 장으로 넘어가지 않음 */
+.fullsvg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.center{text-align:center}
+
+/* ── 구성요소 ── */
+.card{position:absolute;border-radius:28px;padding:36px 40px;background:var(--c-parchment)}
+.slide[data-tile="dark"] .card,.slide[data-tile="black"] .card{background:var(--c-graphite)}
+.slide[data-tile="graphite"] .card{background:#323235}
+.slide[data-tile="parchment"] .card{background:var(--c-white)}
+.tag{display:inline-block;padding:6px 22px;border-radius:999px;font-size:28px;font-weight:600;background:var(--ink);color:#fff}
+.slide[data-tile="dark"] .tag,.slide[data-tile="black"] .tag{background:var(--on-dark);color:var(--ink)}
+.tag.is-action{background:var(--action);color:#fff}
+.banner{position:absolute;border-radius:28px;background:var(--action);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:48px;font-weight:700;letter-spacing:-.01em}
+.num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;
+  background:var(--action-dark);color:#000;font-size:30px;font-weight:700;flex:none}
+.svg-label{font-family:var(--font);font-size:30px;font-weight:600;fill:var(--on-dark)}
+.svg-note{font-family:var(--font);font-size:28px;font-weight:500;fill:var(--on-dark-2)}
+.leader{stroke:var(--on-dark-3);stroke-width:2;fill:none}
+
+/* ── 등장 단계: data-s="n" 인 요소는 n번째 클릭에 나타남 ── */
+[data-s]{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease-out),transform .7s var(--ease-out)}
+[data-s].on{opacity:1;transform:none}
+svg [data-s]{transform:none}              /* SVG 안은 이동 없이 페이드만 */
+.rise{animation:rise .9s var(--ease-out) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.slide:not(.is-on) .rise{animation:none}
+/* 되돌아가기·건너뛰기는 전환 없이 즉시 */
+.slide.instant,.slide.instant *{transition:none!important}
+
+/* ── 조작 화면(HUD) ── */
+#hud{position:fixed;right:132px;bottom:32px;font:600 15px/1 var(--font);color:#fff;opacity:.35;pointer-events:none;z-index:50}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--action-dark);width:0;z-index:50;transition:width .3s var(--ease-out)}
+#nav{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:65}
+#nav button,#nav a{width:52px;height:52px;border-radius:50%;background:rgba(60,60,64,.55);display:flex;align-items:center;justify-content:center;
+  opacity:.45;transition:opacity .2s,background .2s}
+#nav button:hover,#nav a:hover{opacity:1;background:rgba(60,60,64,.9)}
+#nav button:active,#nav a:active{background:var(--action-dark)}
+#nav a.home{width:auto;padding:0 18px 0 14px;gap:6px;border-radius:999px;color:#fff;text-decoration:none;font:600 16px/1 var(--font)}   /* 메인으로(deck.json 의 "home") */
+body.has-home #hud{right:270px}
+#nav svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+body.still #nav{display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:36vh;overflow:auto;padding:22px 32px 30px;background:rgba(20,20,22,.94);color:#f5f5f7;
+  font:500 22px/1.55 var(--font);display:none;z-index:60;-webkit-user-select:text;user-select:text}
+#notes.on{display:block}
+#overview,#help{position:fixed;inset:0;background:rgba(0,0,0,.92);color:#f5f5f7;font-family:var(--font);display:none;z-index:70;overflow:auto;padding:48px}
+#overview.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-content:start}
+#overview button{padding:22px;border-radius:16px;background:#2c2c2e;text-align:left;font-size:18px;line-height:1.4;color:#f5f5f7}
+#overview button b{display:block;font-size:34px;margin-bottom:6px;color:#2997ff}
+#overview button.cur{outline:3px solid #2997ff}
+#help.on{display:block}
+#help h3{font-size:30px;margin-bottom:18px}
+#help dl{display:grid;grid-template-columns:200px 1fr;gap:10px 20px;font-size:20px}
+#help dt{color:#2997ff;font-weight:700}
+#blank{position:fixed;inset:0;z-index:80;display:none}
+#blank.b{display:block;background:#000} #blank.w{display:block;background:#fff}
+
+/* ?still=1 : 모든 애니메이션 정지(인쇄·캡처용) */
+body.still *{animation:none!important;transition:none!important}
+
+/* teacher-brand(교사 개인 브랜딩 모임 첫 브리핑) 덱 전용 */
+:root{
+  /* 플랫폼 의미 색 — 덱 전체에서 같은 뜻으로만 */
+  --yt:#FF6B5E;    /* 유튜브(영상) */
+  --ig:#E879D6;    /* 인스타그램(사진·짧은 영상) */
+  --blog:#4ADE9A;  /* 블로그(글) */
+  --work:#FFC15E;  /* 개인 작업물(자료·도구·책·웹페이지) */
+}
+.slide[data-tile="light"],.slide[data-tile="parchment"]{--yt:#C8322A;--ig:#A8329A;--blog:#13845A;--work:#A86A00}
+
+/* 선생님이 채울 칸(점선 밑줄) */
+.fill{color:var(--warn);border-bottom:4px dashed currentColor;padding:0 8px;font-weight:700}
+
+/* 플랫폼 알약 */
+.pf{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 28px;border-radius:999px;font-size:32px;font-weight:700;background:var(--c-graphite);color:var(--on-dark)}
+.pf::before{content:'';width:20px;height:20px;border-radius:50%;background:var(--c);flex:none}
+.slide[data-tile="light"] .pf{background:var(--c-parchment);color:var(--ink)}
+.slide[data-tile="parchment"] .pf{background:var(--c-white);color:var(--ink)}
+.pf.yt{--c:var(--yt)} .pf.ig{--c:var(--ig)} .pf.blog{--c:var(--blog)} .pf.work{--c:var(--work)}
+.pfs{display:flex;flex-wrap:wrap;gap:18px}
+
+/* 작은 출처 줄 */
+.src{font-size:28px;color:var(--ink-3)}
+.slide[data-tile="dark"] .src,.slide[data-tile="black"] .src,.slide[data-tile="graphite"] .src{color:var(--on-dark-3)}
+
+</style>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   core.js — 강의 덱 엔진
+   · 1920×1080 무대를 화면에 맞춰 배율(레터박스)
+   · 장면(scene) = 도입(enter, 저절로) + 빌드 단계(클릭마다 한 단계)
+   · 모든 모습은 "단계 k 의 함수"다. 되돌아가기·건너뛰기는 k 로 즉시 그려서 언제나 같은 모습
+   · 애니메이션 도구(ctx)는 장면을 떠나면 저절로 정리됨
+   ───────────────────────────────────────────────────────────────
+   Deck.scene(id, {
+     steps?,            // 클릭 단계 수 (생략하면 data-s 의 최댓값)
+     build(root),       // 처음 보일 때 한 번: SVG/DOM 조립
+     enter(ctx),        // 장면에 들어올 때마다: 반복 애니메이션 시작 (ctx.loop 등)
+     go(k, ctx, instant)// 단계 k 가 되었을 때(앞·뒤 모두): k 에 맞게 그리기
+   })
+   · HTML 쪽: data-s="n" → n단계에 나타남 / 슬라이드에 클래스 ge1..geN → 단계 ≥ n 이면 붙음
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const SW = 1920, SH = 1080, MAXSTEP = 12;
+  const Q = new URLSearchParams(location.search);
+  const STILL = Q.get('still') === '1';
+  const defs = {}, ctxs = {};
+  let slides = [], cur = -1, step = 0, buf = '';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function makeCtx(root) {
+    const loops = new Set(), timers = new Set(); let dead = false;
+    return {
+      root, state: {},
+      $: s => root.querySelector(s), $$: s => [...root.querySelectorAll(s)],
+      /** 매 프레임 fn(경과ms) 호출. 반환값을 부르면 멈춤 */
+      loop(fn) {
+        let on = true, id; const t0 = performance.now();
+        const tick = n => { if (!on || dead) return; fn(n - t0); id = requestAnimationFrame(tick); };
+        id = requestAnimationFrame(tick);
+        const stop = () => { on = false; cancelAnimationFrame(id); loops.delete(stop); };
+        loops.add(stop); return stop;
+      },
+      after(fn, ms) { const id = setTimeout(fn, ms); timers.add(id); return id; },
+      dispose() { dead = true; loops.forEach(s => s()); timers.forEach(clearTimeout); }
+    };
+  }
+
+  function maxStep(el) {
+    const d = defs[el.id];
+    if (d && typeof d.steps === 'number') return d.steps;
+    return $$('[data-s]', el).reduce((m, n) => Math.max(m, +n.dataset.s || 0), 0);
+  }
+
+  function apply(el, k, instant) {
+    const d = defs[el.id] || {};
+    if (instant) el.classList.add('instant');
+    $$('[data-s]', el).forEach(n => n.classList.toggle('on', +n.dataset.s <= k));
+    for (let n = 1; n <= MAXSTEP; n++) el.classList.toggle('ge' + n, n <= k);
+    el.dataset.step = k;
+    if (d.go) d.go(k, ctxs[el.id], !!instant);
+    if (instant) { void el.offsetWidth; setTimeout(() => el.classList.remove('instant'), 80); }
+    hud();
+  }
+
+  function show(i, k, instant) {
+    i = clamp(i, 0, slides.length - 1);
+    const el = slides[i], d = defs[el.id] || {};
+    const max = maxStep(el);
+    if (STILL) { k = max; instant = true; }
+    k = clamp(k, 0, max);
+    if (i !== cur) {
+      if (cur >= 0) {
+        const old = slides[cur];
+        if (ctxs[old.id]) ctxs[old.id].dispose();
+        old.classList.remove('is-on');
+      }
+      cur = i;
+      el.classList.add('is-on');
+      if (!el._built) { if (d.build) d.build(el); el._built = true; }
+      ctxs[el.id] = makeCtx(el);
+      if (d.enter) d.enter(ctxs[el.id]);
+      history.replaceState(null, '', '#' + (i + 1));
+      renderNotes();
+    }
+    step = k;
+    apply(el, k, instant);
+  }
+
+  function next() {
+    const el = slides[cur];
+    if (step < maxStep(el)) show(cur, step + 1);
+    else if (cur < slides.length - 1) show(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) show(cur, step - 1);
+    else if (cur > 0) show(cur - 1, 999, true);
+  }
+  const go = n => show(n - 1, 0);
+
+  function fit() {
+    const s = Math.min(innerWidth / SW, innerHeight / SH);
+    $('#stage').style.transform = 'scale(' + s + ') translate(' + (-SW / 2) + 'px,' + (-SH / 2) + 'px)';
+  }
+  function hud() {
+    $('#hud').textContent = (cur + 1) + ' / ' + slides.length;
+    const el = slides[cur], m = maxStep(el) || 1;
+    $('#bar').style.width = ((cur + (maxStep(el) ? step / m : 1) * 0.999) / slides.length * 100) + '%';
+  }
+  function renderNotes() {
+    $('#notes').textContent = slides[cur].dataset.notes || '(이 장에는 대본이 없습니다)';
+  }
+  function toggle(id) {
+    const n = $(id); const on = !n.classList.contains('on');
+    $$('#overview,#help').forEach(x => { if (x !== n) x.classList.remove('on'); });
+    n.classList.toggle('on', on);
+    return on;
+  }
+  function buildOverview() {
+    const ov = $('#overview');
+    ov.innerHTML = slides.map((s, i) =>
+      '<button data-i="' + i + '"><b>' + (i + 1) + '</b>' + (s.dataset.title || s.id) + '</button>').join('');
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      ov.classList.remove('on'); go(+b.dataset.i + 1);
+    });
+  }
+  function markCur() { $$('#overview button').forEach(b => b.classList.toggle('cur', +b.dataset.i === cur)); }
+
+  function keys(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) { buf += k; return; }
+    if (k === 'Enter' && buf) { go(+buf); buf = ''; return; }
+    buf = '';
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(1);
+    else if (k === 'End') go(slides.length);
+    else if (k === 'n' || k === 'N') $('#notes').classList.toggle('on');
+    else if (k === 'o' || k === 'O') { markCur(); toggle('#overview'); }
+    else if (k === 'h' || k === 'H' || k === '?') toggle('#help');
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (k === 'b' || k === 'B') $('#blank').className = $('#blank').className === 'b' ? '' : 'b';
+    else if (k === 'w' || k === 'W') $('#blank').className = $('#blank').className === 'w' ? '' : 'w';
+    else if (k === 'r' || k === 'R') { const s = step; show(cur, 0, true); setTimeout(() => show(cur, s), 120); }
+    else if (k === 'Escape') { $$('#overview,#help').forEach(x => x.classList.remove('on')); $('#blank').className = ''; }
+  }
+
+  window.Deck = {
+    scene(id, def) { defs[id] = def; },
+    next, prev, go,
+    start() {
+      slides = $$('#stage > .slide');
+      if (STILL) document.body.classList.add('still');
+      fit(); addEventListener('resize', fit);
+      buildOverview();
+      addEventListener('keydown', keys);
+      /* 클릭 = 다음, 오른쪽 클릭 = 이전 */
+      $('#viewport').addEventListener('click', e => { if (!e.target.closest('#notes,#overview,#help,a')) next(); });
+      /* 화면 아래 ‹ › 버튼: 키보드 없이 마우스·터치로 넘기기 (포커스를 받지 않아 Space 가 두 번 넘기지 않음) */
+      const nav = document.createElement('div'), chev = d => '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+      nav.id = 'nav';
+      const home = document.querySelector('meta[name="deck-home"]');   /* deck.json 의 "home" → 메인 페이지로 돌아가는 버튼 */
+      if (home) document.body.classList.add('has-home');
+      nav.innerHTML = (home ? '<a class="home" tabindex="-1" href="' + home.content + '">' + chev('M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5') + '<span>' + (home.dataset.label || '메인으로') + '</span></a>' : '') +
+        '<button tabindex="-1" data-d="-1" aria-label="이전">' + chev('M15 5l-7 7 7 7') + '</button>' +
+        '<button tabindex="-1" data-d="1" aria-label="다음">' + chev('M9 5l7 7-7 7') + '</button>';
+      nav.addEventListener('mousedown', e => e.preventDefault());
+      nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) (+b.dataset.d < 0 ? prev : next)(); });
+      document.body.appendChild(nav);
+      $('#viewport').addEventListener('contextmenu', e => { e.preventDefault(); prev(); });
+      /* 전자칠판 좌우 밀기 */
+      let tx = 0, ty = 0;
+      addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+      addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? next() : prev(); }
+      }, { passive: true });
+      addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n && n - 1 !== cur) go(n); });
+      show(clamp((+location.hash.slice(1) || 1) - 1, 0, slides.length - 1), 0);
+    }
+  };
+})();
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   objects.js — 오브젝트(OBJ) 라이브러리 · 공용 효과(FX)
+   규약:
+   · OBJ.def(name, {box:[w,h], svg(o)}) — svg(o) 는 문자열. 좌표는 (0,0)~box 안(조금 넘어도 됨)
+   · 그라데이션·필터 id 는 `${o.id}-무엇` 으로 (같은 오브젝트가 여러 장에 나와도 안 겹치게)
+   · 움직이는 부품에는 class="p-부품" 을 붙인다 → 장면 CSS/JS 에서 이 이름으로 잡음
+   · 색은 var(--fil) 같은 의미 색 변수만 쓴다 (밝은 면/어두운 면에서 자동 전환)
+   · 쓰는 법: OBJ.place('hotend', {id, x, y, s})  → <g transform=...> 문자열
+   ═══════════════════════════════════════════════════════════════ */
+window.OBJ = (function () {
+  const reg = {}; let n = 0;
+  return {
+    def(name, d) { reg[name] = d; },
+    box(name) { return reg[name].box; },
+    place(name, o) {
+      o = o || {}; const d = reg[name];
+      if (!d) throw new Error('OBJ 없음: ' + name);
+      const id = o.id || (name + '-' + (++n));
+      return '<g class="o-' + name + '" id="' + id + '" transform="translate(' + (o.x || 0) + ' ' + (o.y || 0) +
+        ') scale(' + (o.s == null ? 1 : o.s) + ')">' + d.svg(Object.assign({}, o, { id })) + '</g>';
+    }
+  };
+})();
+
+/* ── 핫엔드(노즐 조립체). 노즐 끝 = (60,170). 필라멘트 굵은 선이 위로 들어옴 ── */
+OBJ.def('hotend', {
+  box: [120, 170],
+  svg(o) {
+    const fil = o.fil || 70;
+    return `
+      <rect class="p-fil" x="55" y="${-fil}" width="10" height="${fil + 60}" rx="5" style="fill:var(--fil)"/>
+      <rect x="28" y="0" width="64" height="46" rx="8" fill="#48484a"/>
+      <path d="M34 12H86M34 24H86M34 36H86" stroke="#2c2c2e" stroke-width="3" stroke-linecap="round"/>
+      <rect class="p-heater" x="16" y="46" width="88" height="62" rx="10" style="fill:var(--heater,#5a5a5e);transition:fill .8s"/>
+      <path d="M40 108H80L66 170H54Z" style="fill:var(--metal)"/>
+      <path d="M54 170H66" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
+  }
+});
+
+/* ── 필라멘트 스풀. 중심 (100,100). 돌아가면 구멍 3개가 보임(class p-spool) ── */
+OBJ.def('spool', {
+  box: [200, 200],
+  svg(o) {
+    const holes = [0, 120, 240].map(a => {
+      const r = a * Math.PI / 180; return `<circle cx="${100 + 58 * Math.sin(r)}" cy="${100 - 58 * Math.cos(r)}" r="11" fill="#1d1d1f"/>`;
+    }).join('');
+    return `<g class="p-spool" style="transform-box:fill-box;transform-origin:center">
+      <circle cx="100" cy="100" r="96" fill="#2c2c2e"/>
+      <circle cx="100" cy="100" r="84" style="fill:var(--fil)"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3"/>
+      <circle cx="100" cy="100" r="54" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3"/>
+      <circle cx="100" cy="100" r="38" fill="#2c2c2e"/>
+      ${holes.replace(/r="11"/g, 'r="9"')}
+      <circle cx="100" cy="100" r="12" fill="#6e6e73"/></g>`;
+  }
+});
+
+/* ── 출력판(베드). 윗면 중심이 (0,0). 좌우 ±260 ── */
+OBJ.def('bed', {
+  box: [520, 22],
+  svg() {
+    return `<rect x="-260" y="0" width="520" height="22" rx="6" fill="#3a3a3c"/>
+      <rect x="-260" y="0" width="520" height="4" rx="2" fill="#6e6e73"/>`;
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   FX — 공용 효과
+   FX.printLoop(ctx, o)  3D 프린터가 한 층씩 쌓는 모습(노즐 고정, 베드가 좌우·아래로 움직임)
+     o.bed      베드 그룹(<g>) — 안에 베드와 층(rect)이 들어 있음. 좌표 원점 = 베드 윗면 중심
+     o.layers   층 rect 배열(아래층부터). 각 rect 는 베드 좌표계에서 y = -(j+1)*h
+     o.tipX/tipY 노즐 끝의 화면 좌표        o.h 한 층 두께(px)
+     o.wAt(j)   j번째 층의 너비            o.per 한 층 걸리는 시간(ms)   o.hold 다 쌓고 멈춤(ms)
+     o.glow     (선택) 노즐 끝 불빛 요소 — 쌓는 동안 깜박임
+   반환: stop() — 호출하면 멈추고 빈 베드로 되돌림
+   ═══════════════════════════════════════════════════════════════ */
+window.FX = {
+  printReset(o) {
+    o.layers.forEach(r => { r.setAttribute('width', 0); r.setAttribute('x', 0); });
+    o.bed.setAttribute('transform', 'translate(' + o.tipX + ' ' + o.tipY + ')');
+    o.bed.style.opacity = 1;
+  },
+  printLoop(ctx, o) {
+    const N = o.layers.length, cyc = N * o.per + o.hold, FADE = 500;
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const stopLoop = ctx.loop(t => {
+      const tt = t % cyc, p = Math.min(tt / o.per, N);
+      const L = Math.min(Math.floor(p), N - 1), f = p >= N ? 1 : p - L;
+      o.layers.forEach((r, j) => {
+        const w = o.wAt(j);
+        if (j < L || (j === L && f >= 1)) { r.setAttribute('x', -w / 2); r.setAttribute('width', w); }
+        else if (j === L) {
+          r.setAttribute('width', w * f);
+          r.setAttribute('x', L % 2 === 0 ? -w / 2 : w / 2 - w * f);
+        } else { r.setAttribute('width', 0); }
+      });
+      const w = o.wAt(L);
+      const xloc = f >= 1 ? 0 : (L % 2 === 0 ? -w / 2 + w * f : w / 2 - w * f);
+      o.bed.setAttribute('transform', 'translate(' + (o.tipX - xloc) + ' ' + (o.tipY + o.h * (L + sm(f / 0.15))) + ')');
+      o.bed.style.opacity = tt > cyc - FADE ? Math.max(0, (cyc - tt) / FADE) : 1;
+      if (o.glow) o.glow.style.opacity = p >= N ? 0.25 : 0.7 + 0.3 * Math.sin(t / 60);
+    });
+    const stop = () => { stopLoop(); FX.printReset(o); if (o.glow) o.glow.style.opacity = 0; };
+    return stop;
+  }
+};
+
+/* ── 파라메트릭 꽃병 ── FX.vase(h,R,amp,cnt) → {body, rim, rx, ry}  (원점 = 윗면 중심, 아래로 h)
+   h 높이(px) · R 최대 반지름 · amp 물결 크기(0~1) · cnt 물결 개수. body 는 <path d>, rim 은 윗면 타원의 rx/ry */
+FX.vase = function (h, R, amp, cnt) {
+  const N = 48, r = t => R * (0.3 + 0.7 * Math.sin(Math.PI * (0.08 + 0.84 * Math.pow(t, 0.8)))) *
+    (1 + amp * 0.12 * Math.sin(t * cnt * 2 * Math.PI));
+  const L = [], Rt = [];
+  for (let i = 0; i <= N; i++) { const t = i / N, y = (t * h).toFixed(1), x = r(t); L.push((-x).toFixed(1) + ' ' + y); Rt.push(x.toFixed(1) + ' ' + y); }
+  const rb = r(1), rt = r(0);
+  const d = 'M' + L.join('L') + 'A' + rb.toFixed(1) + ' ' + (rb * 0.25).toFixed(1) + ' 0 0 0 ' + Rt[N] + 'L' + Rt.reverse().join('L') + 'Z';
+  return { body: d, rx: rt, ry: rt * 0.25 };
+};
+
+</script>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+<!-- ── s01_cover.html ── -->
+<section class="slide" id="s01_cover" data-tile="black" data-title="표지 · 교사, 나를 알리다"
+  data-notes="(표지) 반갑습니다. 오늘은 우리 모임의 첫 만남입니다. 지난 몇 년 동안 우리는 유튜브를 중심으로 이야기를 나눠 왔는데요, 올해부터는 인스타그램, 블로그, 그리고 각자의 작업물까지 범위를 넓혀 가려고 합니다. 오늘은 모임의 취지와 방향, 꼭 알아 두셔야 할 정보, 그리고 앞으로 함께 갈 길을 짧게 브리핑하겠습니다.">
+  <div class="abs eyebrow rise" style="left:120px;top:150px"><span class="fill">모임 이름</span> · 첫 모임 브리핑</div>
+  <div class="abs h1 rise" style="left:120px;top:210px;--d:.15s">교사, <span class="hl-action">나를 알리다</span></div>
+  <div class="abs lead rise" style="left:120px;top:385px;color:var(--on-dark-2);--d:.3s">유튜브에서 인스타그램·블로그·작업물까지<br>개인 브랜딩 모임이 함께 갈 길</div>
+  <div class="abs pfs rise" style="left:120px;top:640px;--d:.5s">
+    <span class="pf yt">유튜브</span><span class="pf ig">인스타그램</span><span class="pf blog">블로그</span><span class="pf work">개인 작업물</span></div>
+  <div class="abs rise" style="left:120px;top:960px;font-size:30px;color:var(--on-dark-3);--d:.7s">2026. 11. · 발표 <span class="fill">이름</span></div>
+</section>
+<script>Deck.scene('s01_cover', { steps: 0 });</script>
+
+<!-- ── s02_agenda.html ── -->
+<section class="slide" id="s02_agenda" data-tile="parchment" data-title="오늘 나눌 다섯 가지"
+  data-notes="오늘 나눌 이야기는 다섯 가지입니다. 먼저 우리 모임이 왜 모였는지, 지금까지 무엇을 했고 올해 무엇이 달라지는지 말씀드리고, 플랫폼마다 어떤 걸 올리면 좋은지 지도처럼 살펴보겠습니다. 그다음 교사라서 꼭 알아야 하는 규정 — 겸직허가와 지킬 것 — 을 짚고, 마지막으로 앞으로의 방향과 오늘 할 일로 마무리하겠습니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">오늘 순서</div>
+  <div class="abs h2" style="left:100px;top:122px">오늘 나눌 <span class="hl-action">다섯 가지</span></div>
+  <div class="abs s02-list" style="left:100px;top:290px">
+    <div><span class="num">1</span><b>모임의 취지</b><i>개인 브랜딩이란, 왜 교사에게</i></div>
+    <div><span class="num">2</span><b>지금까지, 그리고 올해부터</b><i>유튜브에서 더 넓게</i></div>
+    <div><span class="num">3</span><b>플랫폼 지도</b><i>어디에, 무엇을 올릴까</i></div>
+    <div><span class="num">4</span><b>꼭 알아야 할 것</b><i>겸직허가 · 지킬 것 · 유튜브 수익 기준</i></div>
+    <div><span class="num">5</span><b>앞으로의 방향</b><i>모임 운영 · 오늘 할 일</i></div>
+  </div>
+</section>
+<style>
+#s02_agenda .s02-list{width:1720px;display:flex;flex-direction:column;gap:22px}
+#s02_agenda .s02-list div{display:flex;align-items:center;gap:32px;height:118px;padding:0 44px;border-radius:28px;background:var(--c-white)}
+#s02_agenda .s02-list .num{background:var(--action);color:#fff}
+#s02_agenda .s02-list b{font-size:44px;font-weight:700;width:720px;flex:none}
+#s02_agenda .s02-list i{font-style:normal;font-size:32px;color:var(--ink-2)}
+</style>
+<script>Deck.scene('s02_agenda', { steps: 0 });</script>
+
+<!-- ── s03_why.html ── -->
+<section class="slide" id="s03_why" data-tile="dark" data-title="개인 브랜딩이란?"
+  data-notes="개인 브랜딩이라고 하면 거창하게 들리지만, 저는 이렇게 정리하고 싶습니다. '○○ 하면 떠오르는 선생님'이 되는 것. (1단계) 첫째, 기록입니다. 내 수업과 연구를 남기면 그 자체로 포트폴리오가 됩니다. (2단계) 둘째, 나눔입니다. 내 교실에서 통한 것이 다른 교실을 돕습니다. (3단계) 셋째, 연결입니다. 같은 관심을 가진 선생님, 강의나 출판 같은 새로운 기회로 이어집니다. (4단계) 그래서 브랜딩은 꾸미는 일이 아니라, 꾸준히 보여 주는 일입니다. 발문: '여러분은 무엇으로 떠오르는 선생님이 되고 싶으세요?'">
+  <div class="abs eyebrow" style="left:100px;top:84px">01 · 모임의 취지</div>
+  <div class="abs h2" style="left:100px;top:122px">개인 브랜딩이란?</div>
+  <div class="abs lead" style="left:100px;top:240px;color:var(--on-dark)">‘<span class="hl-action">○○ 하면 떠오르는</span> 선생님’이 되는 것</div>
+  <div class="card" data-s="1" style="left:100px;top:380px;width:550px;height:360px"><span class="num">1</span>
+    <div class="h3" style="margin:26px 0 14px">기록</div>
+    <div class="body" style="color:var(--on-dark-2)">내 수업·연구를 남기면<br><b style="color:var(--on-dark)">그 자체로 포트폴리오</b></div></div>
+  <div class="card" data-s="2" style="left:685px;top:380px;width:550px;height:360px"><span class="num">2</span>
+    <div class="h3" style="margin:26px 0 14px">나눔</div>
+    <div class="body" style="color:var(--on-dark-2)">내 교실에서 통한 것이<br><b style="color:var(--on-dark)">다른 교실을 돕는다</b></div></div>
+  <div class="card" data-s="3" style="left:1270px;top:380px;width:550px;height:360px"><span class="num">3</span>
+    <div class="h3" style="margin:26px 0 14px">연결</div>
+    <div class="body" style="color:var(--on-dark-2)">같은 관심의 선생님,<br><b style="color:var(--on-dark)">강의·출판·협업</b>으로 이어진다</div></div>
+  <div class="banner" data-s="4" style="left:100px;top:820px;width:1720px;height:150px">브랜딩은 꾸미기가 아니라 ‘꾸준히 보여 주기’</div>
+</section>
+
+<!-- ── s04_wider.html ── -->
+<section class="slide" id="s04_wider" data-tile="light" data-title="유튜브에서, 더 넓게"
+  data-notes="지금까지 우리는 몇 년 동안 유튜브를 중심으로 기획, 촬영, 편집, 채널 운영 이야기를 나눠 왔습니다. 올해부터는 인스타그램, 블로그, 그리고 각자의 작업물까지 넓힙니다. 왜 넓힐까요? (1단계) 첫째, 영상은 부담이 큽니다. 촬영과 편집에 시간이 많이 들고 얼굴을 드러내야 할 때도 많죠. (2단계) 둘째, 잘 맞는 형식은 사람마다 다릅니다. 글이 편한 분, 사진이 편한 분, 자료나 도구를 만드는 게 편한 분이 있습니다. (3단계) 셋째, 한 곳에만 기대면 흔들립니다. 알고리즘과 정책은 계속 바뀝니다. 실제로 유튜브는 2027년 2월부터 새로 수익을 신청하는 채널의 문턱을 두 배로 올립니다. 뒤에서 자세히 보겠습니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">02 · 지금까지, 그리고 올해부터</div>
+  <div class="abs h2" style="left:100px;top:122px">유튜브에서, <span class="hl-action">더 넓게</span></div>
+  <div class="card" style="left:100px;top:270px;width:520px;height:270px">
+    <div class="tag">지금까지 · <span class="fill" style="color:inherit">○</span>년</div>
+    <div class="pfs" style="margin-top:30px"><span class="pf yt">유튜브</span></div>
+    <div class="body" style="margin-top:22px;color:var(--ink-2)">기획 · 촬영 · 편집 · 채널 운영</div></div>
+  <div class="abs s04-ar" style="left:640px;top:360px">→</div>
+  <div class="card s04-to" style="left:740px;top:270px;width:1080px;height:270px">
+    <div class="tag is-action">올해부터</div>
+    <div class="pfs" style="margin-top:30px"><span class="pf yt">유튜브</span><span class="pf ig">인스타그램</span><span class="pf blog">블로그</span><span class="pf work">개인 작업물</span></div>
+    <div class="body" style="margin-top:22px;color:var(--ink-2)">나에게 맞는 형식으로, 여러 곳에</div></div>
+  <div class="abs h3" style="left:100px;top:590px">왜 넓힐까?</div>
+  <div class="card s04-r" data-s="1" style="left:100px"><b>영상은 부담이 크다</b><span>촬영·편집 시간, 얼굴 공개</span></div>
+  <div class="card s04-r" data-s="2" style="left:685px"><b>맞는 형식은 사람마다</b><span>글 · 사진 · 자료 · 도구</span></div>
+  <div class="card s04-r" data-s="3" style="left:1270px"><b>한 곳에만 기대면 흔들린다</b><span>알고리즘·정책은 바뀐다<br>(2027. 2. 유튜브 수익 문턱 ↑)</span></div>
+</section>
+<style>
+#s04_wider .s04-to .pfs{gap:14px;flex-wrap:nowrap}
+#s04_wider .s04-to .pf{height:58px;padding:0 22px;font-size:30px}
+#s04_wider .s04-ar{font-size:76px;font-weight:700;color:var(--ink-3)}
+#s04_wider .s04-r{top:670px;width:550px;height:300px;display:flex;flex-direction:column;gap:18px}
+#s04_wider .s04-r b{font-size:40px;font-weight:700;line-height:1.25}
+#s04_wider .s04-r span{font-size:30px;color:var(--ink-2);line-height:1.4}
+</style>
+
+<!-- ── s05_map.html ── -->
+<section class="slide" id="s05_map" data-tile="parchment" data-title="플랫폼 지도"
+  data-notes="플랫폼마다 잘 맞는 것이 다릅니다. (1단계) 유튜브는 영상입니다. 검색되고 오래 남습니다. 수업 실연이나 만들기처럼 과정을 보여 줄 때 좋습니다. (2단계) 인스타그램은 사진, 카드뉴스, 짧은 영상입니다. 반응이 빠르고 관계를 쌓기 좋습니다. 오늘의 작은 기록, 수업 한 장면에 맞습니다. (3단계) 블로그는 글과 사진입니다. 검색으로 사람이 들어오고, 정리된 기록이 남습니다. 수업 방법이나 자료를 자세히 남길 때 좋습니다. (4단계) 개인 작업물은 웹페이지, 학습 자료, 도구, 책 같은 결과물입니다. 쌓인 것을 묶어 내놓으면 그것이 가장 강한 포트폴리오가 됩니다. 발문: '나는 어느 칸이 가장 편한가요?'">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">03 · 플랫폼 지도</div>
+  <div class="abs h2" style="left:100px;top:122px">어디에, <span class="hl-action">무엇을</span> 올릴까</div>
+  <div class="card s05-c" data-s="1" style="left:100px;--c:var(--yt)"><div class="s05-bar"></div>
+    <div class="h3">유튜브</div><div class="s05-k">영상 · 쇼츠</div>
+    <dl><dt>강점</dt><dd>검색되고 오래 남는다</dd><dt>이럴 때</dt><dd>과정을 보여 줄 때<br>(수업 실연, 만들기)</dd></dl></div>
+  <div class="card s05-c" data-s="2" style="left:540px;--c:var(--ig)"><div class="s05-bar"></div>
+    <div class="h3">인스타그램</div><div class="s05-k">사진 · 카드 · 릴스</div>
+    <dl><dt>강점</dt><dd>반응이 빠르고 관계가 쌓인다</dd><dt>이럴 때</dt><dd>오늘의 작은 기록,<br>수업 한 장면</dd></dl></div>
+  <div class="card s05-c" data-s="3" style="left:980px;--c:var(--blog)"><div class="s05-bar"></div>
+    <div class="h3">블로그</div><div class="s05-k">글 · 사진</div>
+    <dl><dt>강점</dt><dd>검색으로 찾아오고 정리된 기록이 남는다</dd><dt>이럴 때</dt><dd>방법·자료를 자세히 남길 때</dd></dl></div>
+  <div class="card s05-c" data-s="4" style="left:1420px;--c:var(--work)"><div class="s05-bar"></div>
+    <div class="h3">개인 작업물</div><div class="s05-k">웹페이지 · 자료 · 도구 · 책</div>
+    <dl><dt>강점</dt><dd>나만의 결과물 = 포트폴리오</dd><dt>이럴 때</dt><dd>쌓인 것을 묶어 내놓을 때</dd></dl></div>
+</section>
+<style>
+#s05_map .s05-c{top:290px;width:400px;height:690px;padding:0 34px 34px;overflow:hidden}
+#s05_map .s05-bar{height:18px;margin:0 -34px 40px;background:var(--c)}
+#s05_map .s05-k{margin-top:10px;font-size:30px;font-weight:600;color:var(--c)}
+#s05_map dl{margin-top:40px}
+#s05_map dt{font-size:28px;font-weight:700;color:var(--ink-3);margin-top:28px}
+#s05_map dd{font-size:32px;line-height:1.4;margin-top:6px}
+</style>
+
+<!-- ── s06_onesource.html ── -->
+<section class="slide" id="s06_onesource" data-tile="dark" data-title="하나를 만들어 여러 곳에"
+  data-notes="그렇다고 네 곳에 따로따로 새로 만들면 지칩니다. 핵심은 하나를 만들어 여러 곳에 나누는 것입니다. 수업 하나, 작업 하나에서 출발합니다. (1단계) 블로그에는 과정을 글로 정리하고, (2단계) 인스타그램에는 사진 세 장과 한 줄, (3단계) 유튜브에는 30초 쇼츠나 과정 영상, (4단계) 쌓이면 자료나 도구로 묶어 작업물로 내놓습니다. 새로 만들기보다, 이미 하고 있는 것을 기록하는 것부터 시작하세요.">
+  <div class="abs eyebrow" style="left:100px;top:84px">하나를 여러 곳에</div>
+  <div class="abs h2" style="left:100px;top:122px">하나를 만들어 <span class="hl-action">여러 곳에</span></div>
+  <svg class="fullsvg" viewBox="0 0 1920 1080">
+    <g data-s="1"><path class="s06-ln" style="stroke:var(--blog)" d="M560 590 C760 590 780 335 1000 335"/></g>
+    <g data-s="2"><path class="s06-ln" style="stroke:var(--ig)" d="M560 590 C760 590 780 495 1000 495"/></g>
+    <g data-s="3"><path class="s06-ln" style="stroke:var(--yt)" d="M560 590 C760 590 780 655 1000 655"/></g>
+    <g data-s="4"><path class="s06-ln" style="stroke:var(--work)" d="M560 590 C760 590 780 815 1000 815"/></g>
+  </svg>
+  <div class="card s06-src"><div class="small" style="color:var(--on-dark-2)">출발점</div><div class="h3" style="font-size:52px;margin-top:10px">수업 하나<br>작업 하나</div></div>
+  <div class="card s06-b" data-s="1" style="top:270px"><span class="pf blog">블로그</span><span>과정을 글로 정리</span></div>
+  <div class="card s06-b" data-s="2" style="top:430px"><span class="pf ig">인스타그램</span><span>사진 3장 + 한 줄</span></div>
+  <div class="card s06-b" data-s="3" style="top:590px"><span class="pf yt">유튜브</span><span>쇼츠 30초 · 과정 영상</span></div>
+  <div class="card s06-b" data-s="4" style="top:750px"><span class="pf work">작업물</span><span>쌓이면 자료·도구로 묶기</span></div>
+  <div class="abs lead" style="left:100px;top:940px;color:var(--on-dark)">새로 만들기보다, <span class="hl-action">이미 하고 있는 것을 기록</span>하기</div>
+</section>
+<style>
+#s06_onesource .s06-ln{fill:none;stroke-width:6;stroke-linecap:round}
+#s06_onesource .s06-src{left:100px;top:460px;width:460px;height:260px;display:flex;flex-direction:column;justify-content:center}
+#s06_onesource .s06-b{left:1000px;width:820px;height:130px;padding:0 36px;display:flex;align-items:center;gap:30px}
+#s06_onesource .s06-b .pf{background:var(--c-dark);width:250px;flex:none}
+#s06_onesource .s06-b>span:last-child{font-size:34px;font-weight:600}
+</style>
+
+<!-- ── s07_permit.html ── -->
+<section class="slide" id="s07_permit" data-tile="light" data-title="수익이 나면 겸직허가"
+  data-notes="이제 교사라서 꼭 알아야 할 것입니다. 근거는 교육부의 「교원 인터넷 개인 미디어 활동 지침」으로, 2019년 유튜브 복무지침을 바꿔 2022년부터 적용하고 있습니다. 유튜브뿐 아니라 블로그, 브런치 같은 개인 계정에 글·사진·영상을 올려 공유하는 활동이 모두 해당됩니다. (1단계) 수익 없이 올리는 것은 허가 없이 할 수 있습니다. 다만 뒤에 나올 지킬 것은 지켜야 합니다. 원격수업용으로 공개를 제한한 영상이나 학교 공식 계정 업무는 개인 미디어 활동이 아닙니다. (2단계) 플랫폼에서 수익이 생기고 계속 활동하려면 겸직허가를 받아야 합니다. 채널별로, 새 콘텐츠를 올리기 전에 학교장에게 신청합니다. 허가는 1년 이내라 해마다 다시 받고, 학교를 옮기면 새 학교에서 다시 신청합니다. (3단계) 콘텐츠를 안 올리고 댓글만 관리해도 '계속 활동'으로 봅니다. 인스타그램은 지침 예시 목록에 이름이 없으니, 수익이 생기면 교육청에 먼저 물어보세요. 지침은 바뀔 수 있으니 최신 공문으로 다시 확인하시길 바랍니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">04 · 꼭 알아야 할 것 ①</div>
+  <div class="abs h2" style="left:100px;top:122px">수익이 나면 <span class="hl-action">겸직허가</span></div>
+  <div class="abs src" style="left:100px;top:226px">근거: 교육부 「교원 인터넷 개인 미디어 활동 지침」(2022~ 적용) · 유튜브·블로그·브런치 등 개인 계정 활동</div>
+  <div class="card s07-c" data-s="1" style="left:100px">
+    <div class="tag" style="background:var(--ok)">허가 없이 가능</div>
+    <div class="h3" style="margin-top:28px">수익 없이 올리기</div>
+    <ul><li>개인 계정에 글·사진·영상 올리기<br><i>(단, 지킬 것은 지킨다)</i></li>
+      <li>원격수업용 공개 제한 영상, 학교 공식 계정 업무는 <b>개인 미디어 활동이 아님</b></li></ul></div>
+  <div class="card s07-c" data-s="2" style="left:980px">
+    <div class="tag" style="background:var(--warn)">겸직허가 필요</div>
+    <div class="h3" style="margin-top:28px">수익이 생기고 계속 활동할 때</div>
+    <ul><li><b>채널별로</b> 학교장에게, <b>새 콘텐츠 올리기 전</b>에 신청</li>
+      <li>허가는 <b>1년 이내</b> → 해마다 다시</li>
+      <li>학교를 옮기면 새 학교에서 다시</li></ul></div>
+  <div class="banner s07-bn" data-s="3">댓글 관리·계정 유지만 해도 ‘계속 활동’ · 인스타그램은 교육청에 확인</div>
+</section>
+<style>
+#s07_permit .s07-c{top:290px;width:840px;height:520px}
+#s07_permit ul{margin-top:24px;padding-left:36px;font-size:32px;line-height:1.45}
+#s07_permit li{margin-top:14px}
+#s07_permit li i{font-style:normal;color:var(--ink-2)}
+#s07_permit .s07-bn{left:100px;top:850px;width:1720px;height:130px;font-size:40px}
+</style>
+
+<!-- ── s08_rules.html ── -->
+<section class="slide" id="s08_rules" data-tile="graphite" data-title="올리기 전에 지킬 것"
+  data-notes="수익이 없어도 지켜야 할 것들입니다. (1단계) 근무시간 중 개인 콘텐츠 촬영은 원칙적으로 안 됩니다. 학교 업무로 요청받은 경우만 가능하고, 학교장에게 미리 보고합니다. (2단계) 물품이나 돈을 받고 하는 광고, 후원 수익도 금지입니다. (3단계) 학생이나 동료가 나오면 초상권 동의가 꼭 필요하고, 동의를 받았다는 것을 자막 등으로 밝힙니다. (4단계) 학생 평가의 공정성을 해치는 내용, 학생 이름·학교가 드러나는 내용도 조심합니다. (5단계) 정당 관련 활동과 직무상 비밀 누설은 안 됩니다. (6단계) 폰트·음악·이미지는 쓸 수 있는 것만 씁니다. 발문: '내가 올린 것 중에 다시 봐야 할 게 있을까요?'">
+  <div class="abs eyebrow" style="left:100px;top:84px">04 · 꼭 알아야 할 것 ②</div>
+  <div class="abs h2" style="left:100px;top:122px">올리기 전에 <span class="hl-action">지킬 것</span></div>
+  <div class="card s08-c" data-s="1" style="left:100px;top:280px"><b>근무시간 중 촬영 ✕</b><span>업무로 요청받은 경우만, 학교장에게 사전 보고</span></div>
+  <div class="card s08-c" data-s="2" style="left:685px;top:280px"><b>광고·후원 수익 ✕</b><span>물품·금전을 받고 하는 직·간접 광고 금지</span></div>
+  <div class="card s08-c" data-s="3" style="left:1270px;top:280px"><b>학생·동료 초상권</b><span>동의서 필수, 동의 받았음을 자막으로</span></div>
+  <div class="card s08-c" data-s="4" style="left:100px;top:620px"><b>학생 정보·평가</b><span>평가 공정성을 해치는 내용 ✕, 이름·학교 노출 주의</span></div>
+  <div class="card s08-c" data-s="5" style="left:685px;top:620px"><b>정치적 중립·비밀</b><span>정당 관련 행위, 직무상 비밀 누설 ✕</span></div>
+  <div class="card s08-c" data-s="6" style="left:1270px;top:620px"><b>저작권</b><span>폰트·음악·이미지는 쓸 수 있는 것만 (OFL 폰트, 무료 음원)</span></div>
+</section>
+<style>
+#s08_rules .s08-c{width:550px;height:300px;display:flex;flex-direction:column;gap:18px;padding-top:48px}
+#s08_rules .s08-c::before{content:'';position:absolute;left:40px;top:0;width:90px;height:10px;border-radius:0 0 6px 6px;background:var(--warn)}
+#s08_rules .s08-c b{font-size:44px;font-weight:700}
+#s08_rules .s08-c span{font-size:30px;line-height:1.4;color:var(--on-dark-2)}
+</style>
+
+<!-- ── s09_youtube.html ── -->
+<section class="slide" id="s09_youtube" data-tile="parchment" data-title="참고 · 유튜브 수익 기준"
+  data-notes="참고로 유튜브 수익 기준입니다. (1단계) 지금은 구독자 1,000명에, 최근 12개월 공개 시청 4,000시간 또는 최근 90일 쇼츠 조회 1,000만 회를 채우면 광고 수익을 신청할 수 있습니다. (2단계) 그런데 2027년 2월 1일부터는 새로 신청하는 채널의 문턱이 두 배가 됩니다. 시청 8,000시간, 또는 쇼츠 2,000만 회입니다. 구독자 1,000명 기준은 그대로라고 알려져 있습니다. 이미 파트너 프로그램에 들어간 채널은 이 변경의 영향을 받지 않습니다. 팬 후원과 쇼핑 쪽 문턱도 그대로입니다. (3단계) 우리에게 중요한 건, 수익이 생기기 시작하는 순간이 바로 겸직허가를 신청할 때라는 점입니다. 출처는 2026년 8월 유튜브 공식 블로그입니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">참고 · 유튜브 수익 기준</div>
+  <div class="abs h2" style="left:100px;top:122px">2027년 2월, <span class="hl-action">문턱이 두 배</span></div>
+  <div class="card s09-c" data-s="1" style="left:100px">
+    <div class="tag">지금 (2026. 11.)</div>
+    <div class="s09-big">구독자 1,000명 +</div>
+    <div class="s09-row"><b>4,000</b>시간<i>최근 12개월 공개 시청</i></div>
+    <div class="s09-or">또는</div>
+    <div class="s09-row"><b>1,000만</b>회<i>최근 90일 쇼츠 조회</i></div></div>
+  <div class="card s09-c" data-s="2" style="left:980px">
+    <div class="tag is-action">2027. 2. 1.부터 새로 신청하는 채널</div>
+    <div class="s09-big">구독자 기준은 그대로</div>
+    <div class="s09-row"><b class="hl-action">8,000</b>시간<i>최근 365일 공개 시청</i></div>
+    <div class="s09-or">또는</div>
+    <div class="s09-row"><b class="hl-action">2,000만</b>회<i>최근 90일 쇼츠 조회</i></div></div>
+  <div class="abs src" data-s="2" style="left:980px;top:768px">이미 파트너인 채널은 영향 없음 · 팬 후원·쇼핑 문턱은 그대로</div>
+  <div class="banner" data-s="3" style="left:100px;top:830px;width:1720px;height:100px;font-size:40px">교사에게는 → 수익이 생기기 시작하면 겸직허가부터</div>
+  <div class="abs src" style="left:100px;top:950px;font-size:28px">출처: YouTube 공식 블로그(2026. 8. 10.) · 구독자 기준 유지는 보도 기준</div>
+</section>
+<style>
+#s09_youtube .s09-c{top:260px;width:840px;height:490px;padding-top:30px}
+#s09_youtube .s09-big{margin-top:22px;font-size:40px;font-weight:700}
+#s09_youtube .s09-row{margin-top:20px;display:flex;align-items:baseline;gap:12px;font-size:40px;font-weight:600}
+#s09_youtube .s09-row b{font-size:84px;font-weight:800;letter-spacing:-.02em}
+#s09_youtube .s09-row i{font-style:normal;font-size:30px;font-weight:500;color:var(--ink-2);margin-left:18px}
+#s09_youtube .s09-or{margin-top:8px;font-size:30px;color:var(--ink-3)}
+</style>
+
+<!-- ── s10_direction.html ── -->
+<section class="slide" id="s10_direction" data-tile="dark" data-title="우리가 나아갈 길"
+  data-notes="그럼 앞으로 어떻게 갈까요. 세 가지를 제안합니다. (1단계) 첫째, 나만의 한 줄을 정합니다. '나는 ○○ 하는 교사' — 주제 하나를 정하면 무엇을 올릴지가 쉬워집니다. (2단계) 둘째, 작게, 자주, 꾸준히. 완벽한 한 편보다 매주 한 번이 더 강합니다. (3단계) 셋째, 함께 자랍니다. 혼자 하면 멈추기 쉬우니 서로 보고, 묻고, 이어 줍니다. 이게 우리 모임이 있는 이유입니다. (4단계) 그래서 올해의 목표는 이것입니다. 1년 뒤, 각자 '나를 소개할 링크' 하나를 갖는 것.">
+  <div class="abs eyebrow" style="left:100px;top:84px">05 · 앞으로의 방향</div>
+  <div class="abs h2" style="left:100px;top:122px">우리가 <span class="hl-action">나아갈 길</span></div>
+  <div class="card s10-c" data-s="1" style="left:100px"><span class="num">1</span>
+    <div class="h3">나만의 한 줄</div>
+    <div class="body">“나는 <b>○○ 하는</b> 교사”<br>주제 하나를 정한다</div></div>
+  <div class="abs s10-ar" data-s="2" style="left:655px">→</div>
+  <div class="card s10-c" data-s="2" style="left:715px"><span class="num">2</span>
+    <div class="h3">작게, 자주, 꾸준히</div>
+    <div class="body">완벽한 한 편보다<br><b>매주 한 번</b></div></div>
+  <div class="abs s10-ar" data-s="3" style="left:1270px">→</div>
+  <div class="card s10-c" data-s="3" style="left:1330px"><span class="num">3</span>
+    <div class="h3">함께 자라기</div>
+    <div class="body">서로 보고, 묻고,<br><b>이어 주기</b></div></div>
+  <div class="banner" data-s="4" style="left:100px;top:790px;width:1720px;height:160px;font-size:52px">1년 뒤, 각자 ‘나를 소개할 링크’ 하나</div>
+</section>
+<style>
+#s10_direction .s10-c{top:300px;width:490px;height:420px;display:flex;flex-direction:column;gap:24px}
+#s10_direction .s10-c .body{color:var(--on-dark-2)}
+#s10_direction .s10-c .body b{color:var(--on-dark)}
+#s10_direction .s10-ar{top:460px;font-size:60px;font-weight:700;color:var(--on-dark-3)}
+</style>
+
+<!-- ── s11_meeting.html ── -->
+<section class="slide" id="s11_meeting" data-tile="parchment" data-title="모임은 이렇게 (제안)"
+  data-notes="모임 운영은 이렇게 제안드립니다. 점선 부분은 오늘 함께 정하면 좋겠습니다. (1단계) 만날 때마다 세 가지를 합니다. 먼저 근황과 그동안 올린 것을 한 사람 3분씩 나누고, 그날 한 사람의 채널이나 작업을 깊게 함께 보며 피드백하고, 다음 만남까지 할 것 하나씩을 정합니다. (2단계) 만남 사이에는 서로 구독·팔로우하고 댓글로 응원합니다. 가끔 공동 주제를 정해 같은 주제로 각자 올려 보고, 잘 된 것과 안 된 것을 조회·저장·댓글 같은 숫자로 솔직하게 나눕니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">05 · 모임 운영</div>
+  <div class="abs h2" style="left:100px;top:122px">모임은 <span class="hl-action">이렇게</span> <span style="font-size:44px;color:var(--ink-3)">(제안)</span></div>
+  <div class="abs body" style="left:100px;top:232px;color:var(--ink-2)">만남 <span class="fill">월 1회</span> · 장소·방식 <span class="fill">대면 / 온라인</span></div>
+  <div class="card s11-l" data-s="1">
+    <div class="h3">만날 때마다</div>
+    <ol><li><b>근황·올린 것 나누기</b><i>한 사람 3분</i></li>
+      <li><b>한 사람 깊게 보기</b><i>채널·작업 함께 보고 피드백</i></li>
+      <li><b>다음까지 할 것 하나</b><i>작고 분명하게</i></li></ol></div>
+  <div class="card s11-r" data-s="2">
+    <div class="h3">만남 사이에</div>
+    <ol><li><b>서로 구독·팔로우</b><i>댓글로 응원하기</i></li>
+      <li><b>공동 주제 달</b><i>예) 3월 ‘첫 만남 수업’</i></li>
+      <li><b>숫자로 솔직하게</b><i>조회·저장·댓글, 잘 된 것·안 된 것</i></li></ol></div>
+</section>
+<style>
+#s11_meeting .s11-l,#s11_meeting .s11-r{top:320px;width:840px;height:660px}
+#s11_meeting .s11-l{left:100px} #s11_meeting .s11-r{left:980px}
+#s11_meeting ol{list-style:none;counter-reset:n;margin-top:30px}
+#s11_meeting li{counter-increment:n;position:relative;padding-left:80px;margin-top:34px;min-height:100px}
+#s11_meeting li::before{content:counter(n);position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;background:var(--action);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#s11_meeting li b{display:block;font-size:38px;font-weight:700}
+#s11_meeting li i{display:block;font-style:normal;font-size:30px;color:var(--ink-2);margin-top:6px}
+</style>
+
+<!-- ── s12_today.html ── -->
+<section class="slide" id="s12_today" data-tile="light" data-title="오늘, 세 문장으로 소개"
+  data-notes="오늘은 세 문장으로 자기소개를 해 보겠습니다. (1단계) 첫 문장, '나는 ○○ 하는 교사입니다.' 앞에서 말한 나만의 한 줄입니다. 아직 정하지 못했다면 지금 떠오르는 것으로 괜찮습니다. (2단계) 둘째, 주로 어디에 올리고 있는지, 혹은 올리고 싶은지. (3단계) 셋째, 올해 해 보고 싶은 것 하나. (4단계) 그리고 다음 만남까지는 각자 프로필 — 소개 글과 사진 — 하나를 정리해 오는 것으로 첫 과제를 드리겠습니다.">
+  <div class="abs eyebrow" style="left:100px;top:84px;color:var(--ink-3)">05 · 오늘 할 일</div>
+  <div class="abs h2" style="left:100px;top:122px">오늘, <span class="hl-action">세 문장</span>으로 나를 소개해요</div>
+  <div class="card s12-r" data-s="1" style="top:280px"><span class="num">1</span><span>나는 <span class="s12-b"></span> 하는 교사입니다.</span></div>
+  <div class="card s12-r" data-s="2" style="top:440px"><span class="num">2</span><span>주로 <span class="s12-b"></span> 에 올리고 있어요 / 올리고 싶어요.</span></div>
+  <div class="card s12-r" data-s="3" style="top:600px"><span class="num">3</span><span>올해 <span class="s12-b"></span> 을(를) 해 보고 싶어요.</span></div>
+  <div class="banner" data-s="4" style="left:100px;top:800px;width:1720px;height:150px;font-size:44px">다음 만남까지: 프로필(소개 글·사진) 하나 정리해 오기</div>
+</section>
+<style>
+#s12_today .s12-r{left:100px;width:1720px;height:130px;padding:0 44px;display:flex;align-items:center;gap:36px;font-size:44px;font-weight:600}
+#s12_today .s12-r .num{background:var(--action);color:#fff}
+#s12_today .s12-b{display:inline-block;width:340px;height:52px;vertical-align:-8px;border-bottom:4px dashed var(--ink-3)}
+</style>
+
+<!-- ── s13_end.html ── -->
+<section class="slide" id="s13_end" data-tile="black" data-title="마무리"
+  data-notes="정리하겠습니다. 교실 밖으로, 꾸준히, 함께. 기록하고, 나누고, 이어지는 한 해를 만들어 봅시다. 이제 한 분씩 세 문장으로 자기소개를 들어 보겠습니다. 감사합니다.">
+  <div class="abs h1 rise" style="left:180px;top:230px;font-size:112px">교실 밖으로,<br><span class="hl-action">꾸준히, 함께</span></div>
+  <div class="abs rise s13-pts" style="left:180px;top:560px;--d:.3s">
+    <div>기록하고</div><div>나누고</div><div>이어지기</div></div>
+  <div class="abs pfs rise" style="left:180px;top:780px;--d:.5s">
+    <span class="pf yt">유튜브</span><span class="pf ig">인스타그램</span><span class="pf blog">블로그</span><span class="pf work">개인 작업물</span></div>
+  <div class="abs rise" style="left:180px;top:930px;font-size:34px;color:var(--on-dark-2);--d:.7s">감사합니다 · <span class="fill">모임 이름</span></div>
+</section>
+<style>
+#s13_end .s13-pts{display:flex;gap:60px}
+#s13_end .s13-pts div{display:flex;align-items:center;gap:22px;font-size:52px;font-weight:700}
+#s13_end .s13-pts div::before{content:'';width:22px;height:22px;border-radius:50%;background:var(--action-dark);flex:none}
+</style>
+<script>Deck.scene('s13_end', { steps: 0 });</script>
+
+  </div>
+</div>
+<div id="bar"></div>
+<div id="hud"></div>
+<div id="notes"></div>
+<div id="overview"></div>
+<div id="help">
+  <h3>강의 조작</h3>
+  <dl>
+    <dt>→ · Space · 클릭</dt><dd>다음 (빌드 단계 → 다음 장)</dd>
+    <dt>← · 오른쪽 클릭</dt><dd>이전</dd>
+    <dt>‹ › 버튼</dt><dd>화면 오른쪽 아래, 이전 / 다음</dd>
+    <dt>R</dt><dd>이 단계 애니메이션 다시 보기</dd>
+    <dt>N</dt><dd>발표자 노트(대본)</dd>
+    <dt>O</dt><dd>전체 보기(목차)</dd>
+    <dt>F</dt><dd>전체 화면</dd>
+    <dt>B / W</dt><dd>검은 화면 / 흰 화면</dd>
+    <dt>숫자 + Enter</dt><dd>그 장으로 이동</dd>
+    <dt>좌우로 밀기</dt><dd>전자칠판에서 넘기기</dd>
+    <dt>?still=1</dt><dd>주소 뒤에 붙이면 모든 단계를 펼친 정지 화면(인쇄·캡처용)</dd>
+  </dl>
+</div>
+<div id="blank"></div>
+<script>Deck.start();</script>
+<!-- 방문 집계: Cloudflare Web Analytics(쿠키 없음). 배포 주소(maker-ssam.github.io)에서만 불러와 파일로 열거나 미리보기·PDF 만들 때는 세지 않는다 -->
+<script>if(location.hostname==='maker-ssam.github.io'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "50978c2fd5224087936fd5e326e45675"}');document.body.appendChild(s);}</script>
+</body>
+</html>
