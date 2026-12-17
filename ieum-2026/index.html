@@ -37,7 +37,7 @@
 (() => {   // 덱을 연 뒤에도 창은 그대로라서, 아래 이름들이 덱 스크립트와 겹치지 않게 감쌈
 // 덱과 영상은 같은 폴더의 .bin 파일에 암호화되어 있다(AES-256-GCM, 비밀번호 → PBKDF2-SHA256).
 // 만드는 법: Lecture-Notes 의 node lock.js <덱이름>
-const BOX = {"iter":600000,"salt":"0QH6vif0ID0Xc2B3/M2b0g==","check":{"iv":"YnrYKBrePxowjBaM","ct":"+uXNJHSF8ock+Ozur34KZV9w"},"deck":{"file":"deck-dfd4ac17.bin","iv":"O7+wdB1OQ7QPuYrl","size":13581256},"media":[{"file":"m1-7b5af6ce.bin","iv":"oAJcWMOgOk60NDA2","size":12764126,"type":"video/mp4"}]};
+const BOX = {"iter":600000,"salt":"DlHAG5hLzhRlsqRtP3hhDQ==","check":{"iv":"zH3UGXnO2PyLKPx5","ct":"Gjct/YJw8MsA7sbogO/vPWmT"},"deck":{"file":"deck-daa210af.bin","iv":"Uv8smnJKhSEvGZjW","size":13581719},"media":[{"file":"m1-1641da1c.bin","iv":"Gq36cmXPqJ+GFq8p","size":12764126,"type":"video/mp4"}]};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const $ = id => document.getElementById(id);
 
